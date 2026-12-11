@@ -1,6 +1,7 @@
 package types
 
 import (
+	boilerplates "github.com/CodeClarityCE/utility-boilerplates"
 	codeclarity "github.com/CodeClarityCE/utility-types/codeclarity_db"
 	"github.com/CodeClarityCE/utility-types/exceptions"
 )
@@ -10,6 +11,8 @@ import (
 type Output struct {
 	WorkSpaces   map[string]WorkSpace `json:"workspaces"`
 	AnalysisInfo AnalysisInfo         `json:"analysis_info"`
+	// Workspaces that were found but not analyzed, and why
+	SkippedFolders []boilerplates.SkippedFolder `json:"skipped_folders,omitempty"`
 }
 
 // WorkSpace represents a single workspace/project in the SBOM
@@ -194,5 +197,8 @@ func ConvertOutputToMap(output Output) map[string]any {
 	outputMap := make(map[string]any)
 	outputMap["workspaces"] = output.WorkSpaces
 	outputMap["analysis_info"] = output.AnalysisInfo
+	if len(output.SkippedFolders) > 0 {
+		outputMap["skipped_folders"] = output.SkippedFolders
+	}
 	return outputMap
 }

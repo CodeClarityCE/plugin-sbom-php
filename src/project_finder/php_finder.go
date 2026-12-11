@@ -2,11 +2,13 @@ package project_finder
 
 import (
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
 
 	"github.com/CodeClarityCE/plugin-php-sbom/src/parser"
+	boilerplates "github.com/CodeClarityCE/utility-boilerplates"
 )
 
 // ProjectInfo contains information about a PHP project
@@ -24,8 +26,9 @@ type ProjectInfo struct {
 	Framework            string // Laravel, Symfony, WordPress, etc.
 	IsMonorepo           bool
 	Workspaces           []WorkspaceInfo
-	PHARFiles            []parser.PHARInfo // PHAR archives found in project
-	HasVendorDirectory   bool              // Whether project includes vendor dependencies
+	SkippedFolders       []boilerplates.SkippedFolder // Workspaces whose files could not be read
+	PHARFiles            []parser.PHARInfo            // PHAR archives found in project
+	HasVendorDirectory   bool                         // Whether project includes vendor dependencies
 }
 
 // WorkspaceInfo represents a workspace in a monorepo
@@ -95,7 +98,7 @@ func FindPHPProjects(rootDir string) (*ProjectInfo, error) {
 	// Check for monorepo/workspaces
 	if len(composerJSONFiles) > 1 {
 		projectInfo.IsMonorepo = true
-		projectInfo.Workspaces = findWorkspaces(rootComposerJSON, composerJSONFiles, composerLockFiles)
+		projectInfo.Workspaces, projectInfo.SkippedFolders = findWorkspaces(rootComposerJSON, composerJSONFiles, composerLockFiles)
 	}
 
 	// Process PHAR files
@@ -218,10 +221,15 @@ func detectFramework(composerData *parser.ComposerJSON) string {
 	return "Generic PHP"
 }
 
-// findWorkspaces finds all workspace projects in a monorepo
-func findWorkspaces(rootComposerPath string, composerFiles, lockFiles []string) []WorkspaceInfo {
-	var workspaces []WorkspaceInfo
+// findWorkspaces finds all workspace projects in a monorepo. One with a composer file that
+// cannot be read is skipped with the reason.
+func findWorkspaces(rootComposerPath string, composerFiles, lockFiles []string) (workspaces []WorkspaceInfo, skipped []boilerplates.SkippedFolder) {
 	rootComposerDir := filepath.Dir(rootComposerPath)
+	skip := func(composerFile, name string, err error) {
+		folder := getRelativePath(rootComposerDir, filepath.Dir(composerFile))
+		log.Printf("Skipped workspace %s: %v", folder, err)
+		skipped = append(skipped, boilerplates.SkippedFolder{Path: folder, Reason: name + " could not be read"})
+	}
 
 	for _, composerFile := range composerFiles {
 		// Skip the root composer.json
@@ -236,6 +244,7 @@ func findWorkspaces(rootComposerPath string, composerFiles, lockFiles []string) 
 
 		composerData, err := parser.ParseComposerJSON(composerFile)
 		if err != nil {
+			skip(composerFile, "composer.json", err)
 			continue
 		}
 
@@ -252,15 +261,17 @@ func findWorkspaces(rootComposerPath string, composerFiles, lockFiles []string) 
 		if workspace.ComposerLockPath != "" {
 			workspace.RelativeComposerLock = getRelativePath(rootComposerDir, workspace.ComposerLockPath)
 			lockData, err := parser.ParseComposerLock(workspace.ComposerLockPath)
-			if err == nil {
-				workspace.ComposerLock = lockData
+			if err != nil {
+				skip(composerFile, "composer.lock", err)
+				continue
 			}
+			workspace.ComposerLock = lockData
 		}
 
 		workspaces = append(workspaces, workspace)
 	}
 
-	return workspaces
+	return workspaces, skipped
 }
 
 // getRelativePath gets the relative path from base to target
