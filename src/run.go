@@ -470,8 +470,9 @@ func StartWithPerformanceOptimizations(sourceCodeDir string, analysisId uuid.UUI
 
 	// Success output
 	output := types.Output{
-		WorkSpaces:   workspaces,
-		AnalysisInfo: analysisInfo,
+		WorkSpaces:     workspaces,
+		AnalysisInfo:   analysisInfo,
+		SkippedFolders: projectInfo.SkippedFolders,
 	}
 
 	log.Printf("Optimized PHP SBOM analysis completed successfully. Found %d dependencies",
