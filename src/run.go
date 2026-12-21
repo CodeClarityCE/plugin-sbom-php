@@ -239,14 +239,16 @@ func StartWithPrivateRepos(sourceCodeDir string, analysisId uuid.UUID, knowledge
 	enhancedParser, err := parser.NewEnhancedComposerParser(sourceCodeDir)
 	if err != nil {
 		log.Printf("Warning: Could not initialize enhanced parser, falling back to standard parsing: %v", err)
-		return Start(sourceCodeDir, analysisId, knowledge_db) // Fallback to standard parsing
+		// Not Start, which would send the project back here while ENABLE_PRIVATE_REPOS is set
+		return StartWithPerformanceOptimizations(sourceCodeDir, analysisId, knowledge_db)
 	}
 
 	// Parse with private repository support
 	enhancedSBOM, err := enhancedParser.ParseWithPrivateRepos()
 	if err != nil {
 		log.Printf("Enhanced parsing failed, falling back to standard parsing: %v", err)
-		return Start(sourceCodeDir, analysisId, knowledge_db) // Fallback to standard parsing
+		// Not Start, which would send the project back here while ENABLE_PRIVATE_REPOS is set
+		return StartWithPerformanceOptimizations(sourceCodeDir, analysisId, knowledge_db)
 	}
 
 	// Log private repository statistics
