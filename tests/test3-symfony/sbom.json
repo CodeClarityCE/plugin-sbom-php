@@ -223,22 +223,17 @@
       "start": {
         "dependencies": [
           {
-            "name": "symfony/runtime",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "doctrine/doctrine-bundle",
-            "version": "",
-            "constraint": "^2.11"
-          },
-          {
             "name": "doctrine/doctrine-migrations-bundle",
             "version": "",
             "constraint": "^3.3"
           },
           {
-            "name": "symfony/console",
+            "name": "symfony/framework-bundle",
+            "version": "v7.0.1",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/yaml",
             "version": "",
             "constraint": "7.0.*"
           },
@@ -248,12 +243,32 @@
             "constraint": "7.0.*"
           },
           {
-            "name": "symfony/form",
+            "name": "symfony/dotenv",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/validator",
             "version": "",
             "constraint": "7.0.*"
           },
           {
             "name": "symfony/translation",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/console",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/security-bundle",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/form",
             "version": "",
             "constraint": "7.0.*"
           },
@@ -273,12 +288,12 @@
             "constraint": "^3.0"
           },
           {
-            "name": "symfony/dotenv",
+            "name": "symfony/flex",
             "version": "",
-            "constraint": "7.0.*"
+            "constraint": "^2"
           },
           {
-            "name": "symfony/yaml",
+            "name": "symfony/runtime",
             "version": "",
             "constraint": "7.0.*"
           },
@@ -288,27 +303,32 @@
             "constraint": "7.0.*"
           },
           {
-            "name": "symfony/security-bundle",
+            "name": "doctrine/doctrine-bundle",
             "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/validator",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/flex",
-            "version": "",
-            "constraint": "^2"
-          },
-          {
-            "name": "symfony/framework-bundle",
-            "version": "v7.0.1",
-            "constraint": "7.0.*"
+            "constraint": "^2.11"
           }
         ],
         "dev_dependencies": [
+          {
+            "name": "symfony/phpunit-bridge",
+            "version": "",
+            "constraint": "^7.0"
+          },
+          {
+            "name": "symfony/browser-kit",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/maker-bundle",
+            "version": "v1.52.0",
+            "constraint": "^1.0"
+          },
+          {
+            "name": "symfony/stopwatch",
+            "version": "",
+            "constraint": "7.0.*"
+          },
           {
             "name": "symfony/web-profiler-bundle",
             "version": "",
@@ -318,21 +338,6 @@
             "name": "phpunit/phpunit",
             "version": "",
             "constraint": "^10.5"
-          },
-          {
-            "name": "symfony/monolog-bundle",
-            "version": "",
-            "constraint": "^3.0"
-          },
-          {
-            "name": "symfony/stopwatch",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/browser-kit",
-            "version": "",
-            "constraint": "7.0.*"
           },
           {
             "name": "symfony/css-selector",
@@ -345,14 +350,9 @@
             "constraint": "7.0.*"
           },
           {
-            "name": "symfony/maker-bundle",
-            "version": "v1.52.0",
-            "constraint": "^1.0"
-          },
-          {
-            "name": "symfony/phpunit-bridge",
+            "name": "symfony/monolog-bundle",
             "version": "",
-            "constraint": "^7.0"
+            "constraint": "^3.0"
           }
         ]
       }
@@ -364,9 +364,9 @@
     "working_directory": "test3-symfony",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-12-21T15:41:50Z",
-      "analysis_end_time": "2026-12-21T15:41:50Z",
-      "analysis_delta_time": 0.000665708
+      "analysis_start_time": "2026-12-21T15:40:42Z",
+      "analysis_end_time": "2026-12-21T15:40:42Z",
+      "analysis_delta_time": 0.000655666
     },
     "errors": [
       {
@@ -387,6 +387,16 @@
         "public_error": {
           "description": "No PHP project found in the source directory",
           "key": "UnsupportedLanguageRequested"
+        }
+      },
+      {
+        "private_error": {
+          "description": "composer.json requires packages but there is no composer.lock. Run composer update and commit composer.lock.",
+          "key": "ComposerLockMissing"
+        },
+        "public_error": {
+          "description": "composer.lock is missing",
+          "key": "GenericException"
         }
       },
       {

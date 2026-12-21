@@ -10660,21 +10660,6 @@
       "start": {
         "dependencies": [
           {
-            "name": "laravel/nightwatch",
-            "version": "v1.12.0",
-            "constraint": "^1.0"
-          },
-          {
-            "name": "laravel/sanctum",
-            "version": "v4.2.0",
-            "constraint": "^4.0"
-          },
-          {
-            "name": "laravel/tinker",
-            "version": "v2.10.1",
-            "constraint": "^2.9"
-          },
-          {
             "name": "cachethq/core",
             "version": "dev-main",
             "constraint": "dev-main"
@@ -10688,14 +10673,24 @@
             "name": "laravel/framework",
             "version": "v11.45.2",
             "constraint": "^11.2"
+          },
+          {
+            "name": "laravel/nightwatch",
+            "version": "v1.12.0",
+            "constraint": "^1.0"
+          },
+          {
+            "name": "laravel/sanctum",
+            "version": "v4.2.0",
+            "constraint": "^4.0"
+          },
+          {
+            "name": "laravel/tinker",
+            "version": "v2.10.1",
+            "constraint": "^2.9"
           }
         ],
         "dev_dependencies": [
-          {
-            "name": "mockery/mockery",
-            "version": "1.6.12",
-            "constraint": "^1.6"
-          },
           {
             "name": "nunomaduro/collision",
             "version": "v8.5.0",
@@ -10725,6 +10720,11 @@
             "name": "laravel/pint",
             "version": "v1.24.0",
             "constraint": "^1.13"
+          },
+          {
+            "name": "mockery/mockery",
+            "version": "1.6.12",
+            "constraint": "^1.6"
           }
         ]
       }
@@ -10736,9 +10736,9 @@
     "working_directory": "test8-cachet",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-12-21T15:41:50Z",
-      "analysis_end_time": "2026-12-21T15:41:50Z",
-      "analysis_delta_time": 0.006272875
+      "analysis_start_time": "2026-12-21T15:40:42Z",
+      "analysis_end_time": "2026-12-21T15:40:42Z",
+      "analysis_delta_time": 0.006432292
     },
     "errors": [
       {
@@ -10759,6 +10759,16 @@
         "public_error": {
           "description": "No PHP project found in the source directory",
           "key": "UnsupportedLanguageRequested"
+        }
+      },
+      {
+        "private_error": {
+          "description": "composer.json requires packages but there is no composer.lock. Run composer update and commit composer.lock.",
+          "key": "ComposerLockMissing"
+        },
+        "public_error": {
+          "description": "composer.lock is missing",
+          "key": "GenericException"
         }
       },
       {

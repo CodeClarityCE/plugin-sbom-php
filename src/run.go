@@ -439,6 +439,17 @@ func StartWithPerformanceOptimizations(sourceCodeDir string, analysisId uuid.UUI
 		projectInfo.ComposerLock = composerLock
 	}
 
+	// Without a lock file the required packages are unknown, so the project must not pass as having none.
+	if projectInfo.ComposerLockPath == "" && projectInfo.ComposerJSON != nil && projectInfo.ComposerJSON.RequiresPackages() {
+		exceptionManager.AddError(
+			"composer.lock is missing",
+			exceptionManager.GENERIC_ERROR,
+			"composer.json requires packages but there is no composer.lock. Run composer update and commit composer.lock.",
+			"ComposerLockMissing",
+		)
+		return generateFailureOutput(start, "")
+	}
+
 	// Build workspaces with object pooling optimization
 	workspaces := buildOptimizedWorkspaces(projectInfo, perfManager.GetOptimizedObjectPool())
 
