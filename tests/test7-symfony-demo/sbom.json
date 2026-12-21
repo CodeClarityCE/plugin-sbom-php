@@ -366,29 +366,84 @@
       "start": {
         "dependencies": [
           {
-            "name": "symfony/runtime",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/twig-bundle",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
             "name": "symfony/web-link",
             "version": "",
             "constraint": "7.0.*"
           },
           {
-            "name": "symfony/webpack-encore-bundle",
+            "name": "symfony/yaml",
             "version": "",
-            "constraint": "^2.1"
+            "constraint": "7.0.*"
           },
           {
-            "name": "twig/markdown-extra",
+            "name": "symfony/intl",
             "version": "",
-            "constraint": "^3.8"
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "doctrine/orm",
+            "version": "3.1.1",
+            "constraint": "^3.0"
+          },
+          {
+            "name": "exercise/htmlpurifier-bundle",
+            "version": "",
+            "constraint": "^6.0"
+          },
+          {
+            "name": "symfony/notifier",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/security-bundle",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "doctrine/doctrine-migrations-bundle",
+            "version": "",
+            "constraint": "^3.3"
+          },
+          {
+            "name": "phpstan/phpdoc-parser",
+            "version": "",
+            "constraint": "^1.26"
+          },
+          {
+            "name": "symfony/flex",
+            "version": "",
+            "constraint": "^2"
+          },
+          {
+            "name": "symfony/framework-bundle",
+            "version": "v7.0.7",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/property-info",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "pagerfanta/doctrine-orm-adapter",
+            "version": "",
+            "constraint": "^4.2"
+          },
+          {
+            "name": "phpdocumentor/reflection-docblock",
+            "version": "",
+            "constraint": "^5.3"
+          },
+          {
+            "name": "symfony/mailer",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/validator",
+            "version": "",
+            "constraint": "7.0.*"
           },
           {
             "name": "twig/twig",
@@ -401,114 +456,9 @@
             "constraint": "^4.4"
           },
           {
-            "name": "doctrine/orm",
-            "version": "3.1.1",
+            "name": "symfony/monolog-bundle",
+            "version": "",
             "constraint": "^3.0"
-          },
-          {
-            "name": "phpdocumentor/reflection-docblock",
-            "version": "",
-            "constraint": "^5.3"
-          },
-          {
-            "name": "scheb/2fa-totp",
-            "version": "",
-            "constraint": "^7.3"
-          },
-          {
-            "name": "symfony/dotenv",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "twig/inky-extra",
-            "version": "",
-            "constraint": "^3.8"
-          },
-          {
-            "name": "symfony/expression-language",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/framework-bundle",
-            "version": "v7.0.7",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/property-access",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/translation",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "phpstan/phpdoc-parser",
-            "version": "",
-            "constraint": "^1.26"
-          },
-          {
-            "name": "scheb/2fa-qr-code",
-            "version": "",
-            "constraint": "^7.3"
-          },
-          {
-            "name": "symfony/flex",
-            "version": "",
-            "constraint": "^2"
-          },
-          {
-            "name": "erusev/parsedown",
-            "version": "",
-            "constraint": "^1.7"
-          },
-          {
-            "name": "pagerfanta/doctrine-orm-adapter",
-            "version": "",
-            "constraint": "^4.2"
-          },
-          {
-            "name": "symfony/form",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/http-client",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/mailer",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "doctrine/doctrine-bundle",
-            "version": "",
-            "constraint": "^2.11"
-          },
-          {
-            "name": "exercise/htmlpurifier-bundle",
-            "version": "",
-            "constraint": "^6.0"
-          },
-          {
-            "name": "symfony/doctrine-messenger",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/intl",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/mime",
-            "version": "",
-            "constraint": "7.0.*"
           },
           {
             "name": "symfony/process",
@@ -516,44 +466,9 @@
             "constraint": "7.0.*"
           },
           {
-            "name": "scheb/2fa-bundle",
-            "version": "",
-            "constraint": "^7.3"
-          },
-          {
-            "name": "symfony/monolog-bundle",
-            "version": "",
-            "constraint": "^3.0"
-          },
-          {
-            "name": "symfony/security-bundle",
+            "name": "symfony/translation",
             "version": "",
             "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/serializer",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/yaml",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "twig/cssinliner-extra",
-            "version": "",
-            "constraint": "^3.8"
-          },
-          {
-            "name": "twig/extra-bundle",
-            "version": "",
-            "constraint": "^2.12|^3.0"
-          },
-          {
-            "name": "doctrine/doctrine-migrations-bundle",
-            "version": "",
-            "constraint": "^3.3"
           },
           {
             "name": "symfony/asset",
@@ -566,12 +481,82 @@
             "constraint": "7.0.*"
           },
           {
-            "name": "symfony/notifier",
+            "name": "symfony/expression-language",
             "version": "",
             "constraint": "7.0.*"
           },
           {
-            "name": "symfony/property-info",
+            "name": "symfony/http-client",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/twig-bundle",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/webpack-encore-bundle",
+            "version": "",
+            "constraint": "^2.1"
+          },
+          {
+            "name": "twig/cssinliner-extra",
+            "version": "",
+            "constraint": "^3.8"
+          },
+          {
+            "name": "symfony/mime",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "doctrine/doctrine-bundle",
+            "version": "",
+            "constraint": "^2.11"
+          },
+          {
+            "name": "erusev/parsedown",
+            "version": "",
+            "constraint": "^1.7"
+          },
+          {
+            "name": "scheb/2fa-qr-code",
+            "version": "",
+            "constraint": "^7.3"
+          },
+          {
+            "name": "symfony/serializer",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "twig/extra-bundle",
+            "version": "",
+            "constraint": "^2.12|^3.0"
+          },
+          {
+            "name": "twig/inky-extra",
+            "version": "",
+            "constraint": "^3.8"
+          },
+          {
+            "name": "scheb/2fa-bundle",
+            "version": "",
+            "constraint": "^7.3"
+          },
+          {
+            "name": "symfony/doctrine-messenger",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/dotenv",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/runtime",
             "version": "",
             "constraint": "7.0.*"
           },
@@ -581,22 +566,32 @@
             "constraint": "7.0.*"
           },
           {
+            "name": "twig/markdown-extra",
+            "version": "",
+            "constraint": "^3.8"
+          },
+          {
+            "name": "scheb/2fa-totp",
+            "version": "",
+            "constraint": "^7.3"
+          },
+          {
+            "name": "symfony/form",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/property-access",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
             "name": "symfony/ux-chartjs",
             "version": "",
             "constraint": "^2.13"
-          },
-          {
-            "name": "symfony/validator",
-            "version": "",
-            "constraint": "7.0.*"
           }
         ],
         "dev_dependencies": [
-          {
-            "name": "doctrine/doctrine-fixtures-bundle",
-            "version": "",
-            "constraint": "^3.5"
-          },
           {
             "name": "phpstan/phpstan",
             "version": "",
@@ -608,27 +603,12 @@
             "constraint": "^10.5"
           },
           {
-            "name": "symfony/debug-bundle",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/phpunit-bridge",
-            "version": "",
-            "constraint": "^7.0"
-          },
-          {
-            "name": "symfony/web-profiler-bundle",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
-            "name": "symfony/browser-kit",
-            "version": "",
-            "constraint": "7.0.*"
-          },
-          {
             "name": "symfony/css-selector",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/debug-bundle",
             "version": "",
             "constraint": "7.0.*"
           },
@@ -638,7 +618,27 @@
             "constraint": "^1.0"
           },
           {
+            "name": "symfony/phpunit-bridge",
+            "version": "",
+            "constraint": "^7.0"
+          },
+          {
             "name": "symfony/stopwatch",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "symfony/web-profiler-bundle",
+            "version": "",
+            "constraint": "7.0.*"
+          },
+          {
+            "name": "doctrine/doctrine-fixtures-bundle",
+            "version": "",
+            "constraint": "^3.5"
+          },
+          {
+            "name": "symfony/browser-kit",
             "version": "",
             "constraint": "7.0.*"
           }
@@ -652,9 +652,9 @@
     "working_directory": "test7-symfony-demo",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-11-22T19:09:35Z",
-      "analysis_end_time": "2026-11-22T19:09:35Z",
-      "analysis_delta_time": 0.000505667
+      "analysis_start_time": "2026-12-21T15:40:42Z",
+      "analysis_end_time": "2026-12-21T15:40:42Z",
+      "analysis_delta_time": 0.000591042
     },
     "errors": [
       {
@@ -675,6 +675,16 @@
         "public_error": {
           "description": "No PHP project found in the source directory",
           "key": "UnsupportedLanguageRequested"
+        }
+      },
+      {
+        "private_error": {
+          "description": "composer.json requires packages but there is no composer.lock. Run composer update and commit composer.lock.",
+          "key": "ComposerLockMissing"
+        },
+        "public_error": {
+          "description": "composer.lock is missing",
+          "key": "GenericException"
         }
       },
       {

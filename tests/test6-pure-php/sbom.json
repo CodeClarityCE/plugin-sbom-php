@@ -243,6 +243,16 @@
       "start": {
         "dependencies": [
           {
+            "name": "league/csv",
+            "version": "9.15.0",
+            "constraint": "^9.15"
+          },
+          {
+            "name": "ramsey/uuid",
+            "version": "4.7.5",
+            "constraint": "^4.7"
+          },
+          {
             "name": "psr/http-client",
             "version": "",
             "constraint": "^1.0"
@@ -258,9 +268,9 @@
             "constraint": "^2.6"
           },
           {
-            "name": "ramsey/uuid",
-            "version": "4.7.5",
-            "constraint": "^4.7"
+            "name": "nesbot/carbon",
+            "version": "",
+            "constraint": "^3.0"
           },
           {
             "name": "symfony/console",
@@ -268,14 +278,14 @@
             "constraint": "^7.0"
           },
           {
+            "name": "doctrine/collections",
+            "version": "",
+            "constraint": "^2.1"
+          },
+          {
             "name": "symfony/validator",
             "version": "",
             "constraint": "^7.0"
-          },
-          {
-            "name": "league/csv",
-            "version": "9.15.0",
-            "constraint": "^9.15"
           },
           {
             "name": "psr/log",
@@ -293,32 +303,12 @@
             "constraint": "^3.5"
           },
           {
-            "name": "doctrine/collections",
-            "version": "",
-            "constraint": "^2.1"
-          },
-          {
             "name": "vlucas/phpdotenv",
             "version": "",
             "constraint": "^5.6"
-          },
-          {
-            "name": "nesbot/carbon",
-            "version": "",
-            "constraint": "^3.0"
           }
         ],
         "dev_dependencies": [
-          {
-            "name": "friendsofphp/php-cs-fixer",
-            "version": "",
-            "constraint": "^3.48"
-          },
-          {
-            "name": "psalm/plugin-phpunit",
-            "version": "",
-            "constraint": "^0.18"
-          },
           {
             "name": "vimeo/psalm",
             "version": "",
@@ -343,6 +333,16 @@
             "name": "squizlabs/php_codesniffer",
             "version": "",
             "constraint": "^3.8"
+          },
+          {
+            "name": "friendsofphp/php-cs-fixer",
+            "version": "",
+            "constraint": "^3.48"
+          },
+          {
+            "name": "psalm/plugin-phpunit",
+            "version": "",
+            "constraint": "^0.18"
           }
         ]
       }
@@ -354,9 +354,9 @@
     "working_directory": "test6-pure-php",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-11-22T19:09:35Z",
-      "analysis_end_time": "2026-11-22T19:09:35Z",
-      "analysis_delta_time": 0.0004555
+      "analysis_start_time": "2026-12-21T15:40:42Z",
+      "analysis_end_time": "2026-12-21T15:40:42Z",
+      "analysis_delta_time": 0.000664625
     },
     "errors": [
       {
@@ -377,6 +377,16 @@
         "public_error": {
           "description": "No PHP project found in the source directory",
           "key": "UnsupportedLanguageRequested"
+        }
+      },
+      {
+        "private_error": {
+          "description": "composer.json requires packages but there is no composer.lock. Run composer update and commit composer.lock.",
+          "key": "ComposerLockMissing"
+        },
+        "public_error": {
+          "description": "composer.lock is missing",
+          "key": "GenericException"
         }
       },
       {
@@ -451,8 +461,8 @@
         "core_modules": [],
         "loaded_extensions": [],
         "configured_extensions": [
-          "json",
-          "mbstring"
+          "mbstring",
+          "json"
         ]
       },
       "private_repository_info": {

@@ -205,9 +205,29 @@
       "start": {
         "dependencies": [
           {
+            "name": "doctrine/dbal",
+            "version": "",
+            "constraint": "^3.7"
+          },
+          {
+            "name": "monolog/monolog",
+            "version": "3.5.0",
+            "constraint": "^3.5"
+          },
+          {
             "name": "vlucas/phpdotenv",
             "version": "",
             "constraint": "^5.6"
+          },
+          {
+            "name": "johnpbloch/wordpress",
+            "version": "6.4.2",
+            "constraint": "^6.4"
+          },
+          {
+            "name": "johnpbloch/wordpress-core-installer",
+            "version": "",
+            "constraint": "^2.0"
           },
           {
             "name": "wpackagist-plugin/akismet",
@@ -225,29 +245,9 @@
             "constraint": "^1.0"
           },
           {
-            "name": "johnpbloch/wordpress",
-            "version": "6.4.2",
-            "constraint": "^6.4"
-          },
-          {
-            "name": "johnpbloch/wordpress-core-installer",
-            "version": "",
-            "constraint": "^2.0"
-          },
-          {
-            "name": "monolog/monolog",
-            "version": "3.5.0",
-            "constraint": "^3.5"
-          },
-          {
             "name": "guzzlehttp/guzzle",
             "version": "",
             "constraint": "^7.8"
-          },
-          {
-            "name": "doctrine/dbal",
-            "version": "",
-            "constraint": "^3.7"
           }
         ],
         "dev_dependencies": [
@@ -281,9 +281,9 @@
     "working_directory": "test4-wordpress",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-11-22T19:09:35Z",
-      "analysis_end_time": "2026-11-22T19:09:35Z",
-      "analysis_delta_time": 0.000386167
+      "analysis_start_time": "2026-12-21T15:40:42Z",
+      "analysis_end_time": "2026-12-21T15:40:42Z",
+      "analysis_delta_time": 0.000433917
     },
     "errors": [
       {
@@ -304,6 +304,16 @@
         "public_error": {
           "description": "No PHP project found in the source directory",
           "key": "UnsupportedLanguageRequested"
+        }
+      },
+      {
+        "private_error": {
+          "description": "composer.json requires packages but there is no composer.lock. Run composer update and commit composer.lock.",
+          "key": "ComposerLockMissing"
+        },
+        "public_error": {
+          "description": "composer.lock is missing",
+          "key": "GenericException"
         }
       },
       {

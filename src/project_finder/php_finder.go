@@ -1,6 +1,7 @@
 package project_finder
 
 import (
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -225,10 +226,10 @@ func detectFramework(composerData *parser.ComposerJSON) string {
 // cannot be read is skipped with the reason.
 func findWorkspaces(rootComposerPath string, composerFiles, lockFiles []string) (workspaces []WorkspaceInfo, skipped []boilerplates.SkippedFolder) {
 	rootComposerDir := filepath.Dir(rootComposerPath)
-	skip := func(composerFile, name string, err error) {
+	skip := func(composerFile, reason string, err error) {
 		folder := getRelativePath(rootComposerDir, filepath.Dir(composerFile))
 		log.Printf("Skipped workspace %s: %v", folder, err)
-		skipped = append(skipped, boilerplates.SkippedFolder{Path: folder, Reason: name + " could not be read"})
+		skipped = append(skipped, boilerplates.SkippedFolder{Path: folder, Reason: reason})
 	}
 
 	for _, composerFile := range composerFiles {
@@ -244,7 +245,7 @@ func findWorkspaces(rootComposerPath string, composerFiles, lockFiles []string) 
 
 		composerData, err := parser.ParseComposerJSON(composerFile)
 		if err != nil {
-			skip(composerFile, "composer.json", err)
+			skip(composerFile, "composer.json could not be read", err)
 			continue
 		}
 
@@ -262,10 +263,14 @@ func findWorkspaces(rootComposerPath string, composerFiles, lockFiles []string) 
 			workspace.RelativeComposerLock = getRelativePath(rootComposerDir, workspace.ComposerLockPath)
 			lockData, err := parser.ParseComposerLock(workspace.ComposerLockPath)
 			if err != nil {
-				skip(composerFile, "composer.lock", err)
+				skip(composerFile, "composer.lock could not be read", err)
 				continue
 			}
 			workspace.ComposerLock = lockData
+		} else if composerData.RequiresPackages() {
+			// Without a lock file its packages are unknown, so it must not pass as having none
+			skip(composerFile, "composer.json requires packages but there is no composer.lock", errors.New("no composer.lock"))
+			continue
 		}
 
 		workspaces = append(workspaces, workspace)
