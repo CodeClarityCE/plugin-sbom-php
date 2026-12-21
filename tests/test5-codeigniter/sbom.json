@@ -184,6 +184,11 @@
       "start": {
         "dependencies": [
           {
+            "name": "kint-php/kint",
+            "version": "5.0.7",
+            "constraint": "^5.0.4"
+          },
+          {
             "name": "psr/log",
             "version": "",
             "constraint": "^3.0"
@@ -202,11 +207,6 @@
             "name": "codeigniter4/framework",
             "version": "v4.4.5",
             "constraint": "^4.4"
-          },
-          {
-            "name": "kint-php/kint",
-            "version": "5.0.7",
-            "constraint": "^5.0.4"
           },
           {
             "name": "doctrine/dbal",
@@ -260,9 +260,9 @@
     "working_directory": "test5-codeigniter",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-11-22T19:09:35Z",
-      "analysis_end_time": "2026-11-22T19:09:35Z",
-      "analysis_delta_time": 0.000453416
+      "analysis_start_time": "2026-12-21T15:41:50Z",
+      "analysis_end_time": "2026-12-21T15:41:50Z",
+      "analysis_delta_time": 0.000658334
     },
     "errors": [
       {
@@ -373,10 +373,10 @@
         "core_modules": [],
         "loaded_extensions": [],
         "configured_extensions": [
+          "mbstring",
           "curl",
           "fileinfo",
-          "intl",
-          "mbstring"
+          "intl"
         ]
       },
       "private_repository_info": {

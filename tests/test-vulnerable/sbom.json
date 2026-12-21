@@ -433,6 +433,31 @@
             "constraint": "2.5.0"
           },
           {
+            "name": "firebase/php-jwt",
+            "version": "v3.0.0",
+            "constraint": "3.0.0"
+          },
+          {
+            "name": "guzzlehttp/guzzle",
+            "version": "6.0.0",
+            "constraint": "6.0.0"
+          },
+          {
+            "name": "twig/twig",
+            "version": "v1.35.0",
+            "constraint": "1.35.0"
+          },
+          {
+            "name": "league/flysystem",
+            "version": "1.0.0",
+            "constraint": "1.0.0"
+          },
+          {
+            "name": "phpmailer/phpmailer",
+            "version": "v5.2.14",
+            "constraint": "5.2.14"
+          },
+          {
             "name": "monolog/monolog",
             "version": "1.17.0",
             "constraint": "1.17.0"
@@ -441,43 +466,18 @@
             "name": "symfony/http-foundation",
             "version": "v4.0.0",
             "constraint": "4.0.0"
-          },
-          {
-            "name": "guzzlehttp/guzzle",
-            "version": "6.0.0",
-            "constraint": "6.0.0"
-          },
-          {
-            "name": "league/flysystem",
-            "version": "1.0.0",
-            "constraint": "1.0.0"
-          },
-          {
-            "name": "twig/twig",
-            "version": "v1.35.0",
-            "constraint": "1.35.0"
-          },
-          {
-            "name": "phpmailer/phpmailer",
-            "version": "v5.2.14",
-            "constraint": "5.2.14"
-          },
-          {
-            "name": "firebase/php-jwt",
-            "version": "v3.0.0",
-            "constraint": "3.0.0"
           }
         ],
         "dev_dependencies": [
           {
-            "name": "phpunit/phpunit",
-            "version": "6.0.0",
-            "constraint": "6.0.0"
-          },
-          {
             "name": "psy/psysh",
             "version": "v0.8.0",
             "constraint": "0.8.0"
+          },
+          {
+            "name": "phpunit/phpunit",
+            "version": "6.0.0",
+            "constraint": "6.0.0"
           }
         ]
       }
@@ -489,9 +489,9 @@
     "working_directory": "test-vulnerable",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-11-22T19:09:34Z",
-      "analysis_end_time": "2026-11-22T19:09:34Z",
-      "analysis_delta_time": 0.00045825
+      "analysis_start_time": "2026-12-21T15:41:49Z",
+      "analysis_end_time": "2026-12-21T15:41:49Z",
+      "analysis_delta_time": 0.000949417
     },
     "errors": null,
     "paths": {
@@ -601,14 +601,14 @@
         "core_modules": [],
         "loaded_extensions": [],
         "configured_extensions": [
-          "openssl",
-          "curl",
-          "mbstring",
-          "zip",
-          "gd",
           "json",
+          "openssl",
+          "xml",
+          "zip",
           "pdo",
-          "xml"
+          "gd",
+          "curl",
+          "mbstring"
         ]
       },
       "private_repository_info": {

@@ -205,24 +205,24 @@
       "start": {
         "dependencies": [
           {
-            "name": "vlucas/phpdotenv",
-            "version": "",
-            "constraint": "^5.6"
-          },
-          {
             "name": "wpackagist-plugin/akismet",
             "version": "5.3.1",
             "constraint": "^5.3"
           },
           {
-            "name": "wpackagist-plugin/hello-dolly",
-            "version": "",
-            "constraint": "^1.7"
-          },
-          {
             "name": "wpackagist-theme/twentytwentyfour",
             "version": "",
             "constraint": "^1.0"
+          },
+          {
+            "name": "monolog/monolog",
+            "version": "3.5.0",
+            "constraint": "^3.5"
+          },
+          {
+            "name": "vlucas/phpdotenv",
+            "version": "",
+            "constraint": "^5.6"
           },
           {
             "name": "johnpbloch/wordpress",
@@ -235,9 +235,9 @@
             "constraint": "^2.0"
           },
           {
-            "name": "monolog/monolog",
-            "version": "3.5.0",
-            "constraint": "^3.5"
+            "name": "wpackagist-plugin/hello-dolly",
+            "version": "",
+            "constraint": "^1.7"
           },
           {
             "name": "guzzlehttp/guzzle",
@@ -252,6 +252,11 @@
         ],
         "dev_dependencies": [
           {
+            "name": "dealerdirect/phpcodesniffer-composer-installer",
+            "version": "",
+            "constraint": "^1.0"
+          },
+          {
             "name": "phpunit/phpunit",
             "version": "10.5.5",
             "constraint": "^10.5"
@@ -265,11 +270,6 @@
             "name": "squizlabs/php_codesniffer",
             "version": "",
             "constraint": "^3.8"
-          },
-          {
-            "name": "dealerdirect/phpcodesniffer-composer-installer",
-            "version": "",
-            "constraint": "^1.0"
           }
         ]
       }
@@ -281,9 +281,9 @@
     "working_directory": "test4-wordpress",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-11-22T19:09:35Z",
-      "analysis_end_time": "2026-11-22T19:09:35Z",
-      "analysis_delta_time": 0.000386167
+      "analysis_start_time": "2026-12-21T15:41:50Z",
+      "analysis_end_time": "2026-12-21T15:41:50Z",
+      "analysis_delta_time": 0.000414583
     },
     "errors": [
       {

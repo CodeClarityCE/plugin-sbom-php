@@ -10692,6 +10692,21 @@
         ],
         "dev_dependencies": [
           {
+            "name": "mockery/mockery",
+            "version": "1.6.12",
+            "constraint": "^1.6"
+          },
+          {
+            "name": "nunomaduro/collision",
+            "version": "v8.5.0",
+            "constraint": "^8.1"
+          },
+          {
+            "name": "pestphp/pest",
+            "version": "v2.36.0",
+            "constraint": "^2.23"
+          },
+          {
             "name": "pestphp/pest-plugin-laravel",
             "version": "v2.4.0",
             "constraint": "^2.2"
@@ -10710,21 +10725,6 @@
             "name": "laravel/pint",
             "version": "v1.24.0",
             "constraint": "^1.13"
-          },
-          {
-            "name": "mockery/mockery",
-            "version": "1.6.12",
-            "constraint": "^1.6"
-          },
-          {
-            "name": "nunomaduro/collision",
-            "version": "v8.5.0",
-            "constraint": "^8.1"
-          },
-          {
-            "name": "pestphp/pest",
-            "version": "v2.36.0",
-            "constraint": "^2.23"
           }
         ]
       }
@@ -10736,9 +10736,9 @@
     "working_directory": "test8-cachet",
     "package_manager": "composer",
     "time": {
-      "analysis_start_time": "2026-11-22T19:09:35Z",
-      "analysis_end_time": "2026-11-22T19:09:35Z",
-      "analysis_delta_time": 0.005929584
+      "analysis_start_time": "2026-12-21T15:41:50Z",
+      "analysis_end_time": "2026-12-21T15:41:50Z",
+      "analysis_delta_time": 0.006272875
     },
     "errors": [
       {
