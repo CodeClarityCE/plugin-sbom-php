@@ -153,6 +153,9 @@ func TestFindPHPProjectsMonorepo(t *testing.T) {
 	}`
 	err = os.WriteFile(filepath.Join(package2Dir, "composer.json"), []byte(package2Composer), 0o600)
 	require.NoError(t, err)
+	// package2 requires a package, so it needs its own lock file to be a workspace
+	err = os.WriteFile(filepath.Join(package2Dir, "composer.lock"), []byte(`{"packages": [], "packages-dev": []}`), 0o600)
+	require.NoError(t, err)
 
 	// Test finding PHP projects
 	projectInfo, err := project_finder.FindPHPProjects(tempDir)

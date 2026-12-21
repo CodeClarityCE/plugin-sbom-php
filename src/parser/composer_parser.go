@@ -23,6 +23,19 @@ type ComposerJSON struct {
 	Extra       map[string]any    `json:"extra"`
 }
 
+// RequiresPackages reports whether composer.json requires a Composer package, not only
+// platform requirements such as php, ext-* or lib-*, whose names have no vendor part.
+func (c *ComposerJSON) RequiresPackages() bool {
+	for _, requires := range []map[string]string{c.Require, c.RequireDev} {
+		for name := range requires {
+			if strings.Contains(name, "/") {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // Author represents a package author
 type Author struct {
 	Name  string `json:"name"`

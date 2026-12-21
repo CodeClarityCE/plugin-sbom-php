@@ -263,12 +263,14 @@ func TestE2E_ErrorHandlingAndEdgeCases(t *testing.T) {
 		require.NoError(t, os.Remove(filepath.Join(dir, "composer.lock")))
 		out := plugin.Start(dir, uuid.UUID{}, nil)
 
+		// Laravel requires packages, which are unknown without composer.lock: the step fails, not passes as empty
 		assert.NotNil(t, out)
-		assert.Equal(t, codeclarity.SUCCESS, out.AnalysisInfo.Status)
-
-		// Should detect project but have no dependencies without composer.lock
-		assert.NotEmpty(t, out.AnalysisInfo.ProjectName, "Should detect project name")
-		assert.Empty(t, out.WorkSpaces["."].Dependencies, "Should have no dependencies without composer.lock")
+		assert.Equal(t, codeclarity.FAILURE, out.AnalysisInfo.Status)
+		descriptions := []string{}
+		for _, e := range out.AnalysisInfo.Errors {
+			descriptions = append(descriptions, e.Public.Description)
+		}
+		assert.Contains(t, descriptions, "composer.lock is missing")
 	})
 }
 
